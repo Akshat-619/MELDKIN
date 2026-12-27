@@ -1,0 +1,619 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public directory profile visible to signed-in MELDKIN members. Contains no email or private PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "avatarTone": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "location": { "type": "string", "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "headline": { "type": "string", "maxLength": 160 },
+        "professionalTitle": { "type": "string", "maxLength": 100 },
+        "company": { "type": "string", "maxLength": 100 },
+        "activeDepartments": { "type": "array", "description": "Up to 4 department IDs" },
+        "skills": { "type": "array", "description": "Up to 12 skills" },
+        "interests": { "type": "array", "description": "Up to 16 interests" },
+        "followersCount": { "type": "number", "description": "Real-time count of followers" },
+        "followingCount": { "type": "number", "description": "Real-time count of accounts followed" },
+        "postsCount": { "type": "number", "description": "Cached count of published social posts" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "handle", "initials", "avatarTone", "visibility", "createdAt", "updatedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Directed follow relationship edge stored under publicProfiles/{uid}/followers or /following.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "maxLength": 40 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "avatarTone": { "type": "string", "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "initials", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account, PII email, profile sub-tabs, connections, and settings. Owner-only read and write.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "regionScope": { "type": "string", "enum": ["Local & Remote", "City First", "Global Only"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "connections": { "type": "array", "description": "Bounded list of up to 100 friend UIDs" },
+        "blockedUserIds": { "type": "array", "description": "Bounded list of up to 100 blocked UIDs" },
+        "savedEntertainmentIds": { "type": "array" },
+        "savedOpportunityIds": { "type": "array" },
+        "appliedOpportunityIds": { "type": "array" },
+        "requestedProjectIds": { "type": "array" },
+        "savedPostIds": { "type": "array" },
+        "readingGoals": { "type": "array", "description": "Up to 50 personal study reading goals" },
+        "readConvTimestamps": { "type": "object", "description": "Map of conversationId to last-read epoch millis" },
+        "opportunityNotes": { "type": "object", "description": "Map of opportunityId to personal note" },
+        "chillingProfile": { "type": "object" },
+        "educationalProfile": { "type": "object" },
+        "socialProfile": { "type": "object" },
+        "professionalProfile": { "type": "object" },
+        "settings": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Chilling hangout audio room with host-only moderation settings.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["Conversation", "Music & Audio", "Watch Party", "Late Night"] },
+        "capacity": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "vibe": { "type": "string", "maxLength": 120 },
+        "scheduledLabel": { "type": "string", "maxLength": 80 },
+        "memberCount": { "type": "number" },
+        "isPermanent": { "type": "boolean" },
+        "settings": { "type": "object" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "hostId", "hostName", "category", "capacity", "description", "memberCount", "settings", "visibility", "createdAt", "updatedAt"]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Live seat presence and mic/camera state inside a Chilling audio room.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "avatarTone": { "type": "string", "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "muted": { "type": "boolean" },
+        "deafened": { "type": "boolean" },
+        "videoOn": { "type": "boolean" },
+        "sharingScreen": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "initials", "muted", "deafened", "videoOn", "sharingScreen", "joinedAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Chat message inside a Chilling room.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "authorTone": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "mediaType": { "type": "string", "enum": ["image", "video", "gif", "sticker"] },
+        "mediaUrl": { "type": "string", "maxLength": 400000 },
+        "mediaCaption": { "type": "string", "maxLength": 120 },
+        "videoDuration": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "editedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorInitials", "text", "createdAt"]
+    },
+    "RoomSoundEvent": {
+      "title": "RoomSoundEvent",
+      "description": "Live synthesized soundboard trigger broadcast inside a Chilling room.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "soundId": {
+          "type": "string",
+          "enum": [
+            "sad_trombone", "rimshot", "duck", "boing", "goofy_laugh", "record_scratch",
+            "vine_boom", "law_order", "suspense", "gavel", "heartbeat", "church_bell",
+            "ghost_scream", "banshee_wail", "scream_synth", "demon_roar", "horror_sting", "whisper_ghost", "static_glitch", "door_slam",
+            "airhorn", "applause", "level_up", "drumroll", "crowd_ooo", "drop_bass"
+          ]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "soundId", "createdAt"]
+    },
+    "BoardMessage": {
+      "title": "BoardMessage",
+      "description": "Shared Chilling text channel board message.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string", "enum": ["general", "gaming-lfg", "listening-notes", "watch-party"] },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "authorTone": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "roleTag": { "type": "string", "maxLength": 40 },
+        "text": { "type": "string", "minLength": 0, "maxLength": 1200 },
+        "mediaType": { "type": "string", "enum": ["image", "video", "gif", "sticker"] },
+        "mediaUrl": { "type": "string", "maxLength": 400000 },
+        "mediaCaption": { "type": "string", "maxLength": 120 },
+        "videoDuration": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "editedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "authorId", "authorName", "authorInitials", "text", "visibility", "createdAt"]
+    },
+    "ChatChannel": {
+      "title": "ChatChannel",
+      "description": "Custom Lounge chat channel with owner moderation controls (rename, capacity, lock, slow chat, readonly, ban list, pinned message).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "topic": { "type": "string", "maxLength": 180 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "capacity": { "type": "number" },
+        "memberCount": { "type": "number" },
+        "access": { "type": "string", "enum": ["open", "locked"] },
+        "slowChat": { "type": "boolean" },
+        "readonly": { "type": "boolean" },
+        "bannedUids": { "type": "array", "description": "Up to 100 banned user UIDs" },
+        "pinnedMessageId": { "type": "string", "maxLength": 128 },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "topic", "ownerId", "ownerName", "capacity", "memberCount", "access", "slowChat", "readonly", "bannedUids", "visibility", "createdAt", "updatedAt"]
+    },
+    "ChatChannelMember": {
+      "title": "ChatChannelMember",
+      "description": "Membership record and mute state inside a custom Lounge chat channel.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "avatarTone": { "type": "string", "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "muted": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "initials", "muted", "joinedAt", "updatedAt"]
+    },
+    "ChatChannelMessage": {
+      "title": "ChatChannelMessage",
+      "description": "Message inside a custom Lounge chat channel.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "authorTone": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 0, "maxLength": 1200 },
+        "mediaType": { "type": "string", "enum": ["image", "video", "gif", "sticker"] },
+        "mediaUrl": { "type": "string", "maxLength": 400000 },
+        "mediaCaption": { "type": "string", "maxLength": 120 },
+        "videoDuration": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "editedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorInitials", "text", "createdAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Educational cohort group.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "level": { "type": "string", "enum": ["Foundations", "Intermediate", "Advanced"] },
+        "leadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "leadName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cadence": { "type": "string", "maxLength": 80 },
+        "nextTopic": { "type": "string", "maxLength": 200 },
+        "memberCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subject", "level", "leadId", "leadName", "cadence", "nextTopic", "memberCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Membership record inside a study group, squad, or community.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "joinedAt"]
+    },
+    "Discussion": {
+      "title": "Discussion",
+      "description": "Educational Q&A discussion thread.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "authorTone": { "type": "string", "maxLength": 60 },
+        "excerpt": { "type": "string", "minLength": 3, "maxLength": 1500 },
+        "upvoteCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "authorId", "authorName", "authorInitials", "excerpt", "upvoteCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "DiscussionReply": {
+      "title": "DiscussionReply",
+      "description": "Reply to an educational discussion.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "authorTone": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "editedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorInitials", "content", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social feed post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorHandle": { "type": "string", "maxLength": 40 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "authorTone": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "image": { "type": "string", "maxLength": 2000 },
+        "imageCaption": { "type": "string", "maxLength": 160 },
+        "mediaType": { "type": "string", "enum": ["none", "images", "video"] },
+        "mediaCount": { "type": "number" },
+        "videoUrl": { "type": "string", "maxLength": 2000 },
+        "videoDuration": { "type": "number" },
+        "likeCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "authorInitials", "topic", "content", "likeCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "PostMedia": {
+      "title": "PostMedia",
+      "description": "Single compressed slideshow photo belonging to a social post (max 20 per post).",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "index": { "type": "number" },
+        "dataUrl": { "type": "string", "minLength": 1, "maxLength": 400000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "index", "dataUrl", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a social post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "authorTone": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "editedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorInitials", "text", "createdAt"]
+    },
+    "SpaceCheckIn": {
+      "title": "SpaceCheckIn",
+      "description": "24-hour space-scoped community check-in card with optional live action link.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorHandle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "authorTone": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "department": { "type": "string", "enum": ["chilling", "educational", "social", "professional"] },
+        "mood": { "type": "string", "minLength": 1, "maxLength": 36 },
+        "note": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "image": { "type": "string", "maxLength": 2000 },
+        "imageDataUrl": { "type": "string", "maxLength": 260000 },
+        "cardTone": { "type": "string", "enum": ["obsidian", "cobalt", "sage", "amber", "slate"] },
+        "actionLabel": { "type": "string", "maxLength": 48 },
+        "actionRoute": { "type": "string", "enum": ["chilling", "educational", "social", "professional", "messages"] },
+        "actionRoomId": { "type": "string", "maxLength": 128 },
+        "expiresAtMs": { "type": "number" },
+        "reactionCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "authorInitials", "department", "mood", "note", "cardTone", "expiresAtMs", "reactionCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "InteractionToggle": {
+      "title": "InteractionToggle",
+      "description": "Per-user like or upvote marker document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "Squad": {
+      "title": "Squad",
+      "description": "Chilling co-op gaming squad.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "game": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "platform": { "type": "string", "enum": ["PC", "Console", "Cross-play"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberCount": { "type": "number" },
+        "maxMembers": { "type": "number" },
+        "style": { "type": "string", "maxLength": 140 },
+        "schedule": { "type": "string", "maxLength": 80 },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "game", "platform", "ownerId", "memberCount", "maxMembers", "style", "schedule", "visibility", "createdAt", "updatedAt"]
+    },
+    "EntertainmentPick": {
+      "title": "EntertainmentPick",
+      "description": "Shared media recommendation in Chilling.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "type": { "type": "string", "enum": ["Film", "Series", "Album", "Podcast", "Indie Game"] },
+        "creator": { "type": "string", "maxLength": 100 },
+        "year": { "type": "number" },
+        "note": { "type": "string", "maxLength": 400 },
+        "recommendedBy": { "type": "string", "maxLength": 80 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "creator", "year", "note", "recommendedBy", "ownerId", "visibility", "createdAt"]
+    },
+    "Community": {
+      "title": "Community",
+      "description": "Casual or social community circle.",
+      "type": "object",
+      "properties": {
+        "department": { "type": "string", "enum": ["chilling", "social"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "topic": { "type": "string", "maxLength": 50 },
+        "description": { "type": "string", "maxLength": 400 },
+        "recentActivity": { "type": "string", "maxLength": 100 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["department", "name", "topic", "description", "ownerId", "memberCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Professional collaborative project build.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "leadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "leadName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "stage": { "type": "string", "enum": ["Discovery", "Active Build", "Pilot"] },
+        "commitment": { "type": "string", "maxLength": 80 },
+        "skillsNeeded": { "type": "array", "description": "Up to 8 skills" },
+        "summary": { "type": "string", "maxLength": 600 },
+        "teamCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "leadId", "leadName", "stage", "commitment", "skillsNeeded", "summary", "teamCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Professional job, contract, advisory, or fellowship opportunity.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "organization": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 100 },
+        "type": { "type": "string", "enum": ["Full-time", "Contract", "Advisory", "Fellowship"] },
+        "compensation": { "type": "string", "maxLength": 80 },
+        "skills": { "type": "array", "description": "Up to 8 skills" },
+        "description": { "type": "string", "maxLength": 1000 },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["community"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "organization", "location", "type", "compensation", "skills", "description", "creatorId", "visibility", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-to-1 message thread scoped strictly to its 2 participants.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array", "description": "Exactly 2 UIDs" },
+        "participantProfiles": { "type": "object" },
+        "contextDepartment": { "type": "string", "enum": ["chilling", "educational", "social", "professional"] },
+        "roleLabel": { "type": "string", "maxLength": 80 },
+        "lastMessage": { "type": "string", "maxLength": 300 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "participantProfiles", "contextDepartment", "roleLabel", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual message inside a private conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "createdAt"]
+    },
+    "DmCall": {
+      "title": "DmCall",
+      "description": "Active or most recent 1-to-1 voice/video call session for a DM conversation.",
+      "type": "object",
+      "properties": {
+        "convId": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantIds": { "type": "array", "description": "Exactly 2 distinct UIDs" },
+        "callerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "callerInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "callerTone": { "type": "string", "maxLength": 60 },
+        "callerAvatar": { "type": "string", "maxLength": 500 },
+        "calleeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "calleeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "calleeInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "calleeTone": { "type": "string", "maxLength": 60 },
+        "calleeAvatar": { "type": "string", "maxLength": 500 },
+        "mode": { "type": "string", "enum": ["voice", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "accepted", "declined", "ended", "missed"] },
+        "callerVideoOn": { "type": "boolean" },
+        "callerMuted": { "type": "boolean" },
+        "callerScreenSharing": { "type": "boolean" },
+        "calleeVideoOn": { "type": "boolean" },
+        "calleeMuted": { "type": "boolean" },
+        "calleeScreenSharing": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["convId", "participantIds", "callerId", "callerName", "callerInitials", "calleeId", "calleeName", "calleeInitials", "mode", "status", "callerVideoOn", "callerMuted", "callerScreenSharing", "calleeVideoOn", "calleeMuted", "calleeScreenSharing", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Private notification addressed strictly to recipientId.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "maxLength": 80 },
+        "actorInitials": { "type": "string", "maxLength": 3 },
+        "actorTone": { "type": "string", "maxLength": 60 },
+        "actorAvatar": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["request", "message", "community", "activity"] },
+        "department": { "type": "string", "enum": ["chilling", "educational", "social", "professional"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "actionStatus": { "type": "string", "enum": ["none", "pending", "accepted", "declined"] },
+        "targetRoute": { "type": "string", "enum": ["dashboard", "chilling", "educational", "social", "professional", "profile", "messages", "notifications", "settings"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorName", "actorInitials", "category", "title", "body", "read", "actionStatus", "targetRoute", "createdAt", "updatedAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "User safety report submitted by a verified member. Admin-only read/review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportedUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportedName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reason": { "type": "string", "enum": ["Spam", "Harassment", "Impersonation", "Inappropriate content", "Scam or fraud", "Other"] },
+        "details": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedUid", "reportedName", "reason", "details", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{uid}": { "schema": { "$ref": "#/entities/PublicProfile" }, "description": "Public member directory (no email PII)" },
+    "/publicProfiles/{uid}/followers/{followerUid}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Users following this profile" },
+    "/publicProfiles/{uid}/following/{targetUid}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Users followed by this profile" },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "Private owner-only user account and settings" },
+    "/rooms/{roomId}": { "schema": { "$ref": "#/entities/Room" }, "description": "Shared Chilling audio rooms" },
+    "/rooms/{roomId}/members/{memberUid}": { "schema": { "$ref": "#/entities/RoomMember" }, "description": "Active seats in a Chilling room" },
+    "/rooms/{roomId}/messages/{messageId}": { "schema": { "$ref": "#/entities/RoomMessage" }, "description": "In-room chat messages" },
+    "/rooms/{roomId}/soundEvents/{eventId}": { "schema": { "$ref": "#/entities/RoomSoundEvent" }, "description": "Live in-room soundboard triggers" },
+    "/boardMessages/{messageId}": { "schema": { "$ref": "#/entities/BoardMessage" }, "description": "Shared Chilling text channel board" },
+    "/chatChannels/{channelId}": { "schema": { "$ref": "#/entities/ChatChannel" }, "description": "Custom Lounge chat channels with owner controls" },
+    "/chatChannels/{channelId}/members/{memberUid}": { "schema": { "$ref": "#/entities/ChatChannelMember" }, "description": "Active members and mute states in a custom chat channel" },
+    "/chatChannels/{channelId}/messages/{messageId}": { "schema": { "$ref": "#/entities/ChatChannelMessage" }, "description": "Messages inside a custom chat channel" },
+    "/studyGroups/{groupId}": { "schema": { "$ref": "#/entities/StudyGroup" }, "description": "Educational study cohorts" },
+    "/studyGroups/{groupId}/members/{memberUid}": { "schema": { "$ref": "#/entities/GroupMember" }, "description": "Cohort memberships" },
+    "/discussions/{discussionId}": { "schema": { "$ref": "#/entities/Discussion" }, "description": "Educational Q&A threads" },
+    "/discussions/{discussionId}/replies/{replyId}": { "schema": { "$ref": "#/entities/DiscussionReply" }, "description": "Replies to Q&A threads" },
+    "/discussions/{discussionId}/votes/{uid}": { "schema": { "$ref": "#/entities/InteractionToggle" }, "description": "Per-user upvotes on Q&A threads" },
+    "/posts/{postId}": { "schema": { "$ref": "#/entities/Post" }, "description": "Social feed posts" },
+    "/posts/{postId}/media/{mediaId}": { "schema": { "$ref": "#/entities/PostMedia" }, "description": "Compressed slideshow photos on a social post (up to 20)" },
+    "/posts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/PostComment" }, "description": "Comments on social posts" },
+    "/posts/{postId}/likes/{uid}": { "schema": { "$ref": "#/entities/InteractionToggle" }, "description": "Per-user likes on social posts" },
+    "/checkIns/{checkInId}": { "schema": { "$ref": "#/entities/SpaceCheckIn" }, "description": "24-hour space-scoped community check-ins" },
+    "/checkIns/{checkInId}/reactions/{uid}": { "schema": { "$ref": "#/entities/InteractionToggle" }, "description": "Per-user reactions on check-ins" },
+    "/squads/{squadId}": { "schema": { "$ref": "#/entities/Squad" }, "description": "Chilling co-op gaming squads" },
+    "/squads/{squadId}/members/{memberUid}": { "schema": { "$ref": "#/entities/GroupMember" }, "description": "Squad memberships" },
+    "/entertainmentPicks/{pickId}": { "schema": { "$ref": "#/entities/EntertainmentPick" }, "description": "Shared media picks" },
+    "/communities/{communityId}": { "schema": { "$ref": "#/entities/Community" }, "description": "Chilling & Social communities" },
+    "/communities/{communityId}/members/{memberUid}": { "schema": { "$ref": "#/entities/GroupMember" }, "description": "Community memberships" },
+    "/projects/{projectId}": { "schema": { "$ref": "#/entities/Project" }, "description": "Professional collaborative builds" },
+    "/opportunities/{oppId}": { "schema": { "$ref": "#/entities/Opportunity" }, "description": "Professional open roles" },
+    "/conversations/{convId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Private 1-to-1 DM threads" },
+    "/conversations/{convId}/messages/{messageId}": { "schema": { "$ref": "#/entities/DirectMessage" }, "description": "Direct messages inside a thread" },
+    "/dmCalls/{callId}": { "schema": { "$ref": "#/entities/DmCall" }, "description": "Private 1-to-1 DM voice and video call state" },
+    "/dmCalls/{callId}/signals/{signalId}": { "schema": { "$ref": "#/entities/RoomSignal" }, "description": "WebRTC SDP and ICE signaling for a DM call" },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "Private recipient notifications" },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/UserReport" }, "description": "User safety reports (admin-only read/manage)" }
+  }
+}

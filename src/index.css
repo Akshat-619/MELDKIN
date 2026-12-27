@@ -1,0 +1,1256 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant warm (&:where(.warm, .warm *));
+@custom-variant yuzu (&:where(.yuzu, .yuzu *));
+@custom-variant guava (&:where(.guava, .guava *));
+@custom-variant plum (&:where(.plum, .plum *));
+@custom-variant matcha (&:where(.matcha, .matcha *));
+@custom-variant espresso (&:where(.espresso, .espresso *));
+@custom-variant wildstyle (&:where(.wildstyle, .wildstyle *));
+@custom-variant cyanriot (&:where(.cyanriot, .cyanriot *));
+@custom-variant spraybomb (&:where(.spraybomb, .spraybomb *));
+@custom-variant neonalley (&:where(.neonalley, .neonalley *));
+@custom-variant customtheme (&:where(.custom, .custom *));
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-header: rgba(255, 255, 255, 0.92);
+  --surface-subtle: #f1f5f9;
+  --surface-hover: #f1f5f9;
+  --surface-input: #f1f5f9;
+  --surface-active: #e2e8f0;
+
+  --border-subtle: #f1f5f9;
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #0b192c;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --brand-primary: #0b192c;
+  --brand-primary-hover: #132844;
+  --brand-primary-fg: #ffffff;
+
+  --accent-text: #1d4ed8;
+  --accent-surface: #eff6ff;
+  --accent-border: #bfdbfe;
+
+  --dept-chilling-text: #0f766e;
+  --dept-chilling-bg: #f0fdfa;
+  --dept-chilling-border: #99f6e4;
+
+  --dept-educational-text: #1d4ed8;
+  --dept-educational-bg: #eff6ff;
+  --dept-educational-border: #bfdbfe;
+
+  --dept-social-text: #0369a1;
+  --dept-social-bg: #f0f9ff;
+  --dept-social-border: #bae6fd;
+
+  --dept-professional-text: #0f172a;
+  --dept-professional-bg: #f1f5f9;
+  --dept-professional-border: #cbd5e1;
+}
+
+/* Tangerine Pop — Bold Juicy Mango & Fiery Vermilion */
+:root.warm {
+  color-scheme: light;
+  --surface-canvas: #ffd194;
+  --surface-card: #fff8ed;
+  --surface-header: rgba(255, 240, 214, 0.9);
+  --surface-subtle: #ffbe70;
+  --surface-hover: #ffc985;
+  --surface-input: #ffe4bf;
+  --surface-active: #ffae4f;
+
+  --border-subtle: #f5c384;
+  --border-default: #eba959;
+  --border-strong: #d47b26;
+
+  --text-primary: #2e0e02;
+  --text-secondary: #5c240c;
+  --text-muted: #8a3d19;
+
+  --brand-primary: #ea580c;
+  --brand-primary-hover: #c2410c;
+  --brand-primary-fg: #fffaf5;
+
+  --accent-text: #c2410c;
+  --accent-surface: #ffdfb3;
+  --accent-border: #f59e0b;
+
+  --dept-chilling-text: #0f766e;
+  --dept-chilling-bg: #d9f5ee;
+  --dept-chilling-border: #6ee7b7;
+
+  --dept-educational-text: #b45309;
+  --dept-educational-bg: #fde6b0;
+  --dept-educational-border: #f59e0b;
+
+  --dept-social-text: #be123c;
+  --dept-social-bg: #ffd6e2;
+  --dept-social-border: #fb7185;
+
+  --dept-professional-text: #3b1303;
+  --dept-professional-bg: #f5d2b0;
+  --dept-professional-border: #d9935b;
+}
+
+/* Electric Yuzu — Bright Citrus Lemon & Acid Olive */
+:root.yuzu {
+  color-scheme: light;
+  --surface-canvas: #f5f268;
+  --surface-card: #fffff2;
+  --surface-header: rgba(252, 251, 184, 0.9);
+  --surface-subtle: #e9e64c;
+  --surface-hover: #f2f088;
+  --surface-input: #f7f6b8;
+  --surface-active: #d9d62e;
+
+  --border-subtle: #e3df6d;
+  --border-default: #cfc93e;
+  --border-strong: #9fa317;
+
+  --text-primary: #161d00;
+  --text-secondary: #344006;
+  --text-muted: #526114;
+
+  --brand-primary: #3f7a00;
+  --brand-primary-hover: #2d5900;
+  --brand-primary-fg: #feffea;
+
+  --accent-text: #2f6100;
+  --accent-surface: #e4f799;
+  --accent-border: #a3e635;
+
+  --dept-chilling-text: #0f766e;
+  --dept-chilling-bg: #d9f7ee;
+  --dept-chilling-border: #5eead4;
+
+  --dept-educational-text: #365314;
+  --dept-educational-bg: #e1f7a1;
+  --dept-educational-border: #a3e635;
+
+  --dept-social-text: #c2410c;
+  --dept-social-bg: #ffdfc2;
+  --dept-social-border: #fb923c;
+
+  --dept-professional-text: #1c2600;
+  --dept-professional-bg: #e6eab0;
+  --dept-professional-border: #a9b842;
+}
+
+/* Berry Fizz — Vivid Dragonfruit Pink & Electric Magenta */
+:root.guava {
+  color-scheme: light;
+  --surface-canvas: #ffc2dc;
+  --surface-card: #fff4f9;
+  --surface-header: rgba(255, 224, 238, 0.9);
+  --surface-subtle: #ff9ec7;
+  --surface-hover: #ffb3d3;
+  --surface-input: #ffd9e9;
+  --surface-active: #ff85b8;
+
+  --border-subtle: #f5b3cf;
+  --border-default: #eb8ab5;
+  --border-strong: #d4528d;
+
+  --text-primary: #330519;
+  --text-secondary: #5e1334;
+  --text-muted: #8a2c56;
+
+  --brand-primary: #e11d74;
+  --brand-primary-hover: #be125c;
+  --brand-primary-fg: #fff5f9;
+
+  --accent-text: #be125c;
+  --accent-surface: #ffd1e6;
+  --accent-border: #f472b6;
+
+  --dept-chilling-text: #0f766e;
+  --dept-chilling-bg: #d8f5f0;
+  --dept-chilling-border: #5eead4;
+
+  --dept-educational-text: #86198f;
+  --dept-educational-bg: #f7d6fc;
+  --dept-educational-border: #e879f9;
+
+  --dept-social-text: #c2410c;
+  --dept-social-bg: #ffdfd0;
+  --dept-social-border: #fb923c;
+
+  --dept-professional-text: #3d0920;
+  --dept-professional-bg: #f5c9dc;
+  --dept-professional-border: #d97aa4;
+}
+
+/* Carbon — True Monochrome Black & White Dark Theme */
+:root.dark {
+  color-scheme: dark;
+  --surface-canvas: #000000;
+  --surface-card: #0c0c0c;
+  --surface-header: rgba(8, 8, 8, 0.9);
+  --surface-subtle: #171717;
+  --surface-hover: #202020;
+  --surface-input: #141414;
+  --surface-active: #2a2a2a;
+
+  --border-subtle: #1c1c1c;
+  --border-default: #262626;
+  --border-strong: #404040;
+
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d4;
+  --text-muted: #9e9e9e;
+
+  --brand-primary: #ffffff;
+  --brand-primary-hover: #e5e5e5;
+  --brand-primary-fg: #000000;
+
+  --accent-text: #ffffff;
+  --accent-surface: #171717;
+  --accent-border: #333333;
+
+  --dept-chilling-text: #ffffff;
+  --dept-chilling-bg: #141414;
+  --dept-chilling-border: #333333;
+
+  --dept-educational-text: #ffffff;
+  --dept-educational-bg: #141414;
+  --dept-educational-border: #333333;
+
+  --dept-social-text: #ffffff;
+  --dept-social-bg: #141414;
+  --dept-social-border: #333333;
+
+  --dept-professional-text: #ffffff;
+  --dept-professional-bg: #141414;
+  --dept-professional-border: #333333;
+}
+
+/* Ultraviolet — Rich Royal Violet & Hot Magenta */
+:root.plum {
+  color-scheme: dark;
+  --surface-canvas: #240b42;
+  --surface-card: #33125c;
+  --surface-header: rgba(38, 12, 71, 0.9);
+  --surface-subtle: #431878;
+  --surface-hover: #52208f;
+  --surface-input: #2c0f52;
+  --surface-active: #6228a8;
+
+  --border-subtle: #3d176b;
+  --border-default: #572494;
+  --border-strong: #873de0;
+
+  --text-primary: #faf2ff;
+  --text-secondary: #e7d4fa;
+  --text-muted: #c29de8;
+
+  --brand-primary: #f43f9e;
+  --brand-primary-hover: #ff5cb1;
+  --brand-primary-fg: #1f0314;
+
+  --accent-text: #f472b6;
+  --accent-surface: #4a1242;
+  --accent-border: #db2777;
+
+  --dept-chilling-text: #5eead4;
+  --dept-chilling-bg: #163b47;
+  --dept-chilling-border: #2dd4bf;
+
+  --dept-educational-text: #e879f9;
+  --dept-educational-bg: #451666;
+  --dept-educational-border: #c026d3;
+
+  --dept-social-text: #fda4af;
+  --dept-social-bg: #4d1439;
+  --dept-social-border: #f43f5e;
+
+  --dept-professional-text: #f3e8ff;
+  --dept-professional-bg: #3b1963;
+  --dept-professional-border: #8b5cf6;
+}
+
+/* Cyber Lime — Vivid Emerald Teal & Blazing Neon Lime */
+:root.matcha {
+  color-scheme: dark;
+  --surface-canvas: #072b24;
+  --surface-card: #0d3d33;
+  --surface-header: rgba(8, 48, 40, 0.9);
+  --surface-subtle: #145446;
+  --surface-hover: #1a6957;
+  --surface-input: #0a332b;
+  --surface-active: #217f6a;
+
+  --border-subtle: #124a3e;
+  --border-default: #1d6958;
+  --border-strong: #2ea388;
+
+  --text-primary: #ebfff8;
+  --text-secondary: #c2f0e2;
+  --text-muted: #7fd4be;
+
+  --brand-primary: #b5ff2e;
+  --brand-primary-hover: #ccff66;
+  --brand-primary-fg: #06241d;
+
+  --accent-text: #bef264;
+  --accent-surface: #1e4d1c;
+  --accent-border: #84cc16;
+
+  --dept-chilling-text: #2dd4bf;
+  --dept-chilling-bg: #0f4742;
+  --dept-chilling-border: #14b8a6;
+
+  --dept-educational-text: #b5ff2e;
+  --dept-educational-bg: #204d18;
+  --dept-educational-border: #84cc16;
+
+  --dept-social-text: #fde047;
+  --dept-social-bg: #3d420f;
+  --dept-social-border: #eab308;
+
+  --dept-professional-text: #d9fff1;
+  --dept-professional-bg: #12473b;
+  --dept-professional-border: #34d399;
+}
+
+/* Lava Sunset — Deep Crimson Garnet & Solar Tangerine */
+:root.espresso {
+  color-scheme: dark;
+  --surface-canvas: #2b0c12;
+  --surface-card: #3d131a;
+  --surface-header: rgba(48, 13, 20, 0.9);
+  --surface-subtle: #521a24;
+  --surface-hover: #63202c;
+  --surface-input: #330f16;
+  --surface-active: #782836;
+
+  --border-subtle: #47161f;
+  --border-default: #69222e;
+  --border-strong: #a33648;
+
+  --text-primary: #fff0eb;
+  --text-secondary: #f2d0c7;
+  --text-muted: #d49a8e;
+
+  --brand-primary: #ff6b2b;
+  --brand-primary-hover: #ff8652;
+  --brand-primary-fg: #1c0703;
+
+  --accent-text: #fdba74;
+  --accent-surface: #592112;
+  --accent-border: #ea580c;
+
+  --dept-chilling-text: #5eead4;
+  --dept-chilling-bg: #1e3b38;
+  --dept-chilling-border: #2dd4bf;
+
+  --dept-educational-text: #fcd34d;
+  --dept-educational-bg: #54300e;
+  --dept-educational-border: #f59e0b;
+
+  --dept-social-text: #ff99b8;
+  --dept-social-bg: #59162d;
+  --dept-social-border: #f43f5e;
+
+  --dept-professional-text: #ffe8de;
+  --dept-professional-bg: #4d1c22;
+  --dept-professional-border: #fb7185;
+}
+
+/* Wildstyle — Spray-Chalk Mural, Electric Cobalt & Hot Coral */
+:root.wildstyle {
+  color-scheme: light;
+  --surface-canvas: #f6f0de;
+  --surface-card: #fffdf7;
+  --surface-header: rgba(252, 247, 233, 0.92);
+  --surface-subtle: #ebe2c8;
+  --surface-hover: #f2ead2;
+  --surface-input: #f2ead5;
+  --surface-active: #e2d5b0;
+
+  --border-subtle: #e7dec4;
+  --border-default: #d6c9a5;
+  --border-strong: #b6a374;
+
+  --text-primary: #141226;
+  --text-secondary: #34304d;
+  --text-muted: #5d5778;
+
+  --brand-primary: #ff4d1c;
+  --brand-primary-hover: #e03c0e;
+  --brand-primary-fg: #fffaf7;
+
+  --accent-text: #1d4ed8;
+  --accent-surface: #e0ebff;
+  --accent-border: #93c5fd;
+
+  --dept-chilling-text: #0f766e;
+  --dept-chilling-bg: #d9f7f0;
+  --dept-chilling-border: #5eead4;
+
+  --dept-educational-text: #1d4ed8;
+  --dept-educational-bg: #e0ebff;
+  --dept-educational-border: #93c5fd;
+
+  --dept-social-text: #e11d74;
+  --dept-social-bg: #ffe0ee;
+  --dept-social-border: #f9a8d4;
+
+  --dept-professional-text: #141226;
+  --dept-professional-bg: #eae2c8;
+  --dept-professional-border: #b6a374;
+}
+
+/* Cyan Riot — Electric Sky Wall & Hot Magenta Tag */
+:root.cyanriot {
+  color-scheme: light;
+  --surface-canvas: #dcf7ff;
+  --surface-card: #f7fdff;
+  --surface-header: rgba(229, 250, 255, 0.92);
+  --surface-subtle: #c2eefc;
+  --surface-hover: #cff2fd;
+  --surface-input: #e6faff;
+  --surface-active: #a8e6fa;
+
+  --border-subtle: #bfe8f5;
+  --border-default: #93d6ec;
+  --border-strong: #55b6d6;
+
+  --text-primary: #071e2d;
+  --text-secondary: #164059;
+  --text-muted: #326480;
+
+  --brand-primary: #e11d74;
+  --brand-primary-hover: #be125c;
+  --brand-primary-fg: #fff5f9;
+
+  --accent-text: #0369a1;
+  --accent-surface: #d1f1ff;
+  --accent-border: #38bdf8;
+
+  --dept-chilling-text: #0f766e;
+  --dept-chilling-bg: #d0f7f2;
+  --dept-chilling-border: #2dd4bf;
+
+  --dept-educational-text: #1d4ed8;
+  --dept-educational-bg: #dceeff;
+  --dept-educational-border: #60a5fa;
+
+  --dept-social-text: #be125c;
+  --dept-social-bg: #ffd6e9;
+  --dept-social-border: #f472b6;
+
+  --dept-professional-text: #071e2d;
+  --dept-professional-bg: #c6ebf7;
+  --dept-professional-border: #55b6d6;
+}
+
+/* Street Bomb — Concrete Midnight, Blazing Magenta & Electric Cyan */
+:root.spraybomb {
+  color-scheme: dark;
+  --surface-canvas: #14111c;
+  --surface-card: #1d1829;
+  --surface-header: rgba(22, 18, 31, 0.9);
+  --surface-subtle: #282138;
+  --surface-hover: #322a45;
+  --surface-input: #171321;
+  --surface-active: #3d3254;
+
+  --border-subtle: #272036;
+  --border-default: #392f4f;
+  --border-strong: #5c4b7d;
+
+  --text-primary: #f8f5ff;
+  --text-secondary: #d7cee8;
+  --text-muted: #a696c4;
+
+  --brand-primary: #ff2e93;
+  --brand-primary-hover: #ff57a8;
+  --brand-primary-fg: #14020b;
+
+  --accent-text: #00e5ff;
+  --accent-surface: #123442;
+  --accent-border: #0891b2;
+
+  --dept-chilling-text: #22d3ee;
+  --dept-chilling-bg: #113440;
+  --dept-chilling-border: #06b6d4;
+
+  --dept-educational-text: #facc15;
+  --dept-educational-bg: #3b3211;
+  --dept-educational-border: #eab308;
+
+  --dept-social-text: #ff5cae;
+  --dept-social-bg: #401730;
+  --dept-social-border: #ec4899;
+
+  --dept-professional-text: #f8f5ff;
+  --dept-professional-bg: #29223a;
+  --dept-professional-border: #5c4b7d;
+}
+
+/* Neon Alley — Dark Teal Brick, Toxic Lime & Ultraviolet */
+:root.neonalley {
+  color-scheme: dark;
+  --surface-canvas: #0b161b;
+  --surface-card: #122229;
+  --surface-header: rgba(13, 25, 31, 0.9);
+  --surface-subtle: #1a313b;
+  --surface-hover: #213e4a;
+  --surface-input: #0e1b21;
+  --surface-active: #294c5c;
+
+  --border-subtle: #182e38;
+  --border-default: #264756;
+  --border-strong: #3e6f84;
+
+  --text-primary: #f2fff7;
+  --text-secondary: #cae6db;
+  --text-muted: #86b3a6;
+
+  --brand-primary: #c6ff00;
+  --brand-primary-hover: #d8ff4d;
+  --brand-primary-fg: #0b1600;
+
+  --accent-text: #c084fc;
+  --accent-surface: #2e1a4a;
+  --accent-border: #a855f7;
+
+  --dept-chilling-text: #5eead4;
+  --dept-chilling-bg: #113838;
+  --dept-chilling-border: #14b8a6;
+
+  --dept-educational-text: #c6ff00;
+  --dept-educational-bg: #28360b;
+  --dept-educational-border: #84cc16;
+
+  --dept-social-text: #e879f9;
+  --dept-social-bg: #3b1747;
+  --dept-social-border: #c026d3;
+
+  --dept-professional-text: #f2fff7;
+  --dept-professional-bg: #1a313b;
+  --dept-professional-border: #3e6f84;
+}
+
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --color-navy-950: #07111f;
+  --color-navy-900: #0b192c;
+  --color-navy-800: #132844;
+  --color-cobalt-700: #1e40af;
+  --color-cobalt-600: #1d4ed8;
+  --color-cobalt-500: #2563eb;
+
+  --color-canvas: var(--surface-canvas);
+  --color-card: var(--surface-card);
+  --color-header: var(--surface-header);
+  --color-subtle: var(--surface-subtle);
+  --color-surface-hover: var(--surface-hover);
+  --color-input: var(--surface-input);
+  --color-surface-active: var(--surface-active);
+
+  --color-divider: var(--border-subtle);
+  --color-line: var(--border-default);
+  --color-line-strong: var(--border-strong);
+
+  --color-ink: var(--text-primary);
+  --color-body: var(--text-secondary);
+  --color-muted: var(--text-muted);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-fg: var(--brand-primary-fg);
+
+  --color-accent: var(--accent-text);
+  --color-accent-soft: var(--accent-surface);
+  --color-accent-line: var(--accent-border);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    scroll-behavior: smooth;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #2563eb;
+  }
+
+  .dark button,
+  .dark a,
+  .dark input,
+  .dark select,
+  .dark textarea {
+    outline-color: #ffffff;
+  }
+
+  select {
+    background-color: var(--surface-input);
+    color: var(--text-primary);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-text {
+  text-wrap: balance;
+}
+
+/* Unified MELDKIN typographic scale */
+.type-hero {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(2rem, 5.8vw, 4.9rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.type-page {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-section {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.type-card {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: 1.03125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+.type-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.type-meta {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* Subtle dark-mode optical compensation */
+.dark body {
+  letter-spacing: 0.008em;
+}
+
+/* Subtle architectural grid canvas across Light, Warm, and Black & White Dark */
+.canvas-texture {
+  background-color: var(--surface-canvas);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.warm .canvas-texture {
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(255, 89, 0, 0.34), transparent 46%),
+    radial-gradient(circle at 100% 10%, rgba(250, 204, 21, 0.38), transparent 44%),
+    radial-gradient(circle at 50% 100%, rgba(244, 63, 94, 0.18), transparent 48%),
+    radial-gradient(rgba(194, 65, 12, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.yuzu .canvas-texture {
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(132, 204, 22, 0.38), transparent 48%),
+    radial-gradient(circle at 100% 10%, rgba(250, 204, 21, 0.5), transparent 45%),
+    radial-gradient(circle at 60% 100%, rgba(251, 146, 60, 0.22), transparent 50%),
+    radial-gradient(rgba(63, 122, 0, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.guava .canvas-texture {
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(225, 29, 116, 0.3), transparent 48%),
+    radial-gradient(circle at 100% 12%, rgba(251, 146, 60, 0.32), transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(192, 38, 211, 0.2), transparent 50%),
+    radial-gradient(rgba(225, 29, 116, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.dark .canvas-texture {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+}
+
+.plum .canvas-texture {
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(244, 63, 158, 0.36), transparent 48%),
+    radial-gradient(circle at 100% 15%, rgba(139, 92, 246, 0.42), transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.18), transparent 52%),
+    radial-gradient(rgba(244, 114, 182, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.matcha .canvas-texture {
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(181, 255, 46, 0.28), transparent 46%),
+    radial-gradient(circle at 100% 10%, rgba(20, 184, 166, 0.42), transparent 48%),
+    radial-gradient(circle at 50% 100%, rgba(250, 204, 21, 0.14), transparent 52%),
+    radial-gradient(rgba(181, 255, 46, 0.09) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.espresso .canvas-texture {
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(255, 107, 43, 0.36), transparent 48%),
+    radial-gradient(circle at 100% 12%, rgba(244, 63, 94, 0.34), transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(251, 191, 36, 0.22), transparent 52%),
+    radial-gradient(rgba(255, 134, 82, 0.1) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.wildstyle .canvas-texture {
+  background-image:
+    radial-gradient(circle at 8% 8%, rgba(255, 77, 28, 0.34), transparent 42%),
+    radial-gradient(circle at 92% 16%, rgba(29, 78, 216, 0.3), transparent 44%),
+    radial-gradient(circle at 22% 90%, rgba(16, 185, 129, 0.26), transparent 40%),
+    radial-gradient(circle at 78% 88%, rgba(250, 204, 21, 0.34), transparent 42%),
+    radial-gradient(rgba(20, 18, 38, 0.12) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.cyanriot .canvas-texture {
+  background-image:
+    radial-gradient(circle at 5% 10%, rgba(225, 29, 116, 0.28), transparent 42%),
+    radial-gradient(circle at 92% 8%, rgba(2, 132, 199, 0.34), transparent 46%),
+    radial-gradient(circle at 60% 96%, rgba(250, 204, 21, 0.28), transparent 42%),
+    radial-gradient(rgba(7, 30, 45, 0.1) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.spraybomb .canvas-texture {
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(255, 46, 147, 0.38), transparent 44%),
+    radial-gradient(circle at 90% 14%, rgba(0, 229, 255, 0.32), transparent 44%),
+    radial-gradient(circle at 50% 96%, rgba(168, 85, 247, 0.28), transparent 48%),
+    radial-gradient(rgba(255, 255, 255, 0.065) 1.1px, transparent 1.1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+}
+
+.neonalley .canvas-texture {
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(198, 255, 0, 0.26), transparent 44%),
+    radial-gradient(circle at 92% 18%, rgba(192, 132, 252, 0.34), transparent 46%),
+    radial-gradient(circle at 46% 96%, rgba(45, 212, 191, 0.24), transparent 48%),
+    radial-gradient(rgba(198, 255, 0, 0.09) 1.1px, transparent 1.1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+}
+
+.custom .canvas-texture {
+  background-image:
+    radial-gradient(circle at 8% 8%, var(--custom-glow-a, rgba(255, 46, 147, 0.28)), transparent 46%),
+    radial-gradient(circle at 92% 14%, var(--custom-glow-b, rgba(0, 229, 255, 0.24)), transparent 46%),
+    radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+/* Smooth architectural shutter transition */
+.shutter-panel {
+  transition: flex 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 280ms ease,
+    border-color 220ms ease;
+}
+
+/* Tactile card lift */
+.bento-pop {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+.bento-pop:hover {
+  transform: translateY(-2px);
+}
+
+/* Department top edge hairline */
+.world-edge-chilling {
+  background: linear-gradient(90deg, #0d9488 0%, #f59e0b 55%, #ea580c 100%);
+}
+.world-edge-educational {
+  background: linear-gradient(90deg, #1e40af 0%, #2563eb 100%);
+}
+.world-edge-social {
+  background: linear-gradient(90deg, #0284c7 0%, #e11d48 100%);
+}
+.world-edge-professional {
+  background: linear-gradient(90deg, #0b192c 0%, #334155 100%);
+}
+.world-edge-default {
+  background: linear-gradient(90deg, #0b192c 0%, #1d4ed8 50%, #0f766e 100%);
+}
+.warm .world-edge-default,
+.warm .world-edge-professional,
+.warm .world-edge-chilling,
+.warm .world-edge-educational,
+.warm .world-edge-social {
+  background: linear-gradient(90deg, #d9480f 0%, #f59e0b 55%, #e11d48 100%);
+}
+.yuzu .world-edge-default,
+.yuzu .world-edge-professional,
+.yuzu .world-edge-chilling,
+.yuzu .world-edge-educational,
+.yuzu .world-edge-social {
+  background: linear-gradient(90deg, #4d7c0f 0%, #eab308 55%, #ea580c 100%);
+}
+.guava .world-edge-default,
+.guava .world-edge-professional,
+.guava .world-edge-chilling,
+.guava .world-edge-educational,
+.guava .world-edge-social {
+  background: linear-gradient(90deg, #d61f69 0%, #fb7185 55%, #f97316 100%);
+}
+.dark .world-edge-chilling,
+.dark .world-edge-educational,
+.dark .world-edge-social,
+.dark .world-edge-professional,
+.dark .world-edge-default {
+  background: linear-gradient(90deg, #ffffff 0%, #737373 100%);
+}
+.plum .world-edge-chilling,
+.plum .world-edge-educational,
+.plum .world-edge-social,
+.plum .world-edge-professional,
+.plum .world-edge-default {
+  background: linear-gradient(90deg, #e879f9 0%, #fb7185 55%, #facc15 100%);
+}
+.matcha .world-edge-chilling,
+.matcha .world-edge-educational,
+.matcha .world-edge-social,
+.matcha .world-edge-professional,
+.matcha .world-edge-default {
+  background: linear-gradient(90deg, #a3e635 0%, #2dd4bf 55%, #fde047 100%);
+}
+.espresso .world-edge-chilling,
+.espresso .world-edge-educational,
+.espresso .world-edge-social,
+.espresso .world-edge-professional,
+.espresso .world-edge-default {
+  background: linear-gradient(90deg, #fb923c 0%, #f59e0b 55%, #fb7185 100%);
+}
+.wildstyle .world-edge-chilling,
+.wildstyle .world-edge-educational,
+.wildstyle .world-edge-social,
+.wildstyle .world-edge-professional,
+.wildstyle .world-edge-default {
+  background: linear-gradient(90deg, #ff4d1c 0%, #facc15 38%, #1d4ed8 72%, #10b981 100%);
+}
+.cyanriot .world-edge-chilling,
+.cyanriot .world-edge-educational,
+.cyanriot .world-edge-social,
+.cyanriot .world-edge-professional,
+.cyanriot .world-edge-default {
+  background: linear-gradient(90deg, #e11d74 0%, #0284c7 55%, #facc15 100%);
+}
+.spraybomb .world-edge-chilling,
+.spraybomb .world-edge-educational,
+.spraybomb .world-edge-social,
+.spraybomb .world-edge-professional,
+.spraybomb .world-edge-default {
+  background: linear-gradient(90deg, #ff2e93 0%, #a855f7 48%, #00e5ff 100%);
+}
+.neonalley .world-edge-chilling,
+.neonalley .world-edge-educational,
+.neonalley .world-edge-social,
+.neonalley .world-edge-professional,
+.neonalley .world-edge-default {
+  background: linear-gradient(90deg, #c6ff00 0%, #2dd4bf 50%, #c084fc 100%);
+}
+.custom .world-edge-chilling,
+.custom .world-edge-educational,
+.custom .world-edge-social,
+.custom .world-edge-professional,
+.custom .world-edge-default {
+  background: linear-gradient(90deg, var(--brand-primary) 0%, var(--accent-text) 100%);
+}
+
+/* Subtle modern surface & button lift */
+.soft-lift {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease;
+}
+.soft-lift:hover {
+  transform: translateY(-2px);
+}
+.soft-lift:active {
+  transform: translateY(0);
+}
+
+/* Missile-drop & radial blast theme transition */
+@keyframes meldkin-missile-drop {
+  0% {
+    transform: translate3d(0, -140px, 0) scale(0.92);
+    opacity: 0.25;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    transform: translate3d(0, calc(50vh - 168px), 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, calc(50vh - 164px), 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+@keyframes meldkin-impact-core {
+  0%, 34% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.9);
+    opacity: 0.9;
+  }
+  65% {
+    transform: scale(1.1);
+    opacity: 0.28;
+  }
+  100% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes meldkin-blast-wash {
+  0%, 34% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  44% {
+    transform: scale(2.2);
+    opacity: 0.68;
+  }
+  75% {
+    transform: scale(3.9);
+    opacity: 0.26;
+  }
+  100% {
+    transform: scale(4.8);
+    opacity: 0;
+  }
+}
+
+@keyframes meldkin-blast-smoke {
+  0%, 35% {
+    transform: scale(0.25);
+    opacity: 0;
+  }
+  48% {
+    transform: scale(1.15);
+    opacity: 0.46;
+  }
+  100% {
+    transform: scale(2.15) translateY(-18px);
+    opacity: 0;
+  }
+}
+
+@keyframes meldkin-blast-ring {
+  0%, 35% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: scale(5.4);
+    opacity: 0;
+  }
+}
+
+@keyframes meldkin-blast-ring-echo {
+  0%, 37% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  44% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(6.8);
+    opacity: 0;
+  }
+}
+
+@keyframes meldkin-blast-spark {
+  0%, 35% {
+    transform: translateX(0) scaleX(0.45);
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateX(15vmax) scaleX(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes meldkin-impact-shake {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    transform: translate3d(0, 11px, 0) rotate(-0.35deg);
+  }
+  22% {
+    transform: translate3d(-7px, -7px, 0) rotate(0.3deg);
+  }
+  34% {
+    transform: translate3d(6px, 6px, 0) rotate(-0.22deg);
+  }
+  48% {
+    transform: translate3d(-5px, -4px, 0) rotate(0.18deg);
+  }
+  62% {
+    transform: translate3d(3px, 3px, 0) rotate(-0.1deg);
+  }
+  76% {
+    transform: translate3d(-2px, -2px, 0) rotate(0.05deg);
+  }
+  90% {
+    transform: translate3d(1px, 1px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.theme-missile-drop {
+  animation: meldkin-missile-drop 600ms cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+.theme-impact-core {
+  animation: meldkin-impact-core 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.theme-blast-wash {
+  animation: meldkin-blast-wash 1020ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.theme-blast-smoke {
+  animation: meldkin-blast-smoke 1150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.theme-blast-ring {
+  animation: meldkin-blast-ring 860ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.theme-blast-ring-echo {
+  animation: meldkin-blast-ring-echo 960ms 60ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.theme-blast-spark {
+  animation: meldkin-blast-spark 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.theme-page-shake {
+  animation: meldkin-impact-shake 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Fallback CSS blast animations when View Transitions API is unavailable */
+@keyframes meldkin-fb-ring {
+  0% { transform: scale(0); opacity: 0.92; }
+  50% { opacity: 0.62; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+@keyframes meldkin-fb-echo {
+  0% { transform: scale(0); opacity: 0.55; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+@keyframes meldkin-fb-core {
+  0% { transform: scale(0.3); opacity: 0.96; }
+  28% { transform: scale(1.65); opacity: 0.75; }
+  100% { transform: scale(2.3); opacity: 0; }
+}
+@keyframes meldkin-fb-smoke {
+  0% { transform: scale(0.32) translateY(0); opacity: 0; }
+  22% { transform: scale(1.05) translateY(-4px); opacity: 0.62; }
+  100% { transform: scale(1.75) translateY(-22px); opacity: 0; }
+}
+@keyframes meldkin-fb-spark {
+  0% { transform: scale(0.2); opacity: 0.96; }
+  45% { transform: scale(1.35); opacity: 0.78; }
+  100% { transform: scale(2.3); opacity: 0; }
+}
+.theme-fb-ring { animation: meldkin-fb-ring 840ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.theme-fb-echo { animation: meldkin-fb-echo 760ms 55ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.theme-fb-core { animation: meldkin-fb-core 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.theme-fb-smoke { animation: meldkin-fb-smoke 860ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.theme-fb-spark { animation: meldkin-fb-spark 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Hide underlying blast DOM immediately after View Transition snapshots are captured to prevent a 1-frame flash on teardown */
+html.theme-blast-captured .theme-blast-vt-host {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Freeze CSS transitions during View Transition snapshot capture so the new theme paints cleanly inside the blast circle */
+html.theme-blasting,
+html.theme-blasting *,
+html.theme-blasting *::before,
+html.theme-blasting *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* View Transition layering for radial blast reveal (no full-page crossfade) */
+::view-transition {
+  pointer-events: none;
+  background-color: var(--surface-canvas);
+}
+
+::view-transition-group(root) {
+  z-index: 1;
+  animation: none;
+}
+::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+::view-transition-group(meldkin-blast-smoke),
+::view-transition-group(meldkin-blast-echo),
+::view-transition-group(meldkin-blast-sparks),
+::view-transition-group(meldkin-blast-ring),
+::view-transition-group(meldkin-blast-flash) {
+  animation: none;
+  overflow: visible;
+  pointer-events: none;
+}
+::view-transition-group(meldkin-blast-smoke) {
+  z-index: 10;
+}
+::view-transition-group(meldkin-blast-echo) {
+  z-index: 11;
+}
+::view-transition-group(meldkin-blast-sparks) {
+  z-index: 12;
+}
+::view-transition-group(meldkin-blast-ring) {
+  z-index: 13;
+}
+::view-transition-group(meldkin-blast-flash) {
+  z-index: 14;
+}
+
+::view-transition-image-pair(meldkin-blast-smoke),
+::view-transition-image-pair(meldkin-blast-echo),
+::view-transition-image-pair(meldkin-blast-sparks),
+::view-transition-image-pair(meldkin-blast-ring),
+::view-transition-image-pair(meldkin-blast-flash) {
+  overflow: visible;
+}
+
+::view-transition-old(meldkin-blast-smoke),
+::view-transition-old(meldkin-blast-echo),
+::view-transition-old(meldkin-blast-sparks),
+::view-transition-old(meldkin-blast-ring),
+::view-transition-old(meldkin-blast-flash) {
+  display: none;
+  animation: none;
+}
+
+::view-transition-new(meldkin-blast-smoke),
+::view-transition-new(meldkin-blast-echo),
+::view-transition-new(meldkin-blast-sparks),
+::view-transition-new(meldkin-blast-ring),
+::view-transition-new(meldkin-blast-flash) {
+  animation: none;
+  mix-blend-mode: normal;
+  transform-origin: center center;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *:not(.theme-missile-drop):not(.theme-fb-ring):not(.theme-fb-echo):not(.theme-fb-core):not(.theme-fb-smoke):not(.theme-fb-spark):not(.theme-page-shake),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}

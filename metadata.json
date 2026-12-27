@@ -1,0 +1,6 @@
+{
+  "name": "MELDKIN",
+  "description": "Different worlds. One community. An interconnected social ecosystem with four distinct environments: Chilling, Educational, Social, and Professional.",
+  "requestFramePermissions": ["camera", "microphone", "display-capture"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

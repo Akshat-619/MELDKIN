@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MELDKIN — Different worlds. One community.</title>
+    <meta name="description" content="MELDKIN is an interconnected social ecosystem uniting Chilling, Educational, Social, and Professional environments under one shared account." />
+    <meta property="og:title" content="MELDKIN — Different worlds. One community." />
+    <meta property="og:description" content="Four independent, interconnected environments—Chilling, Educational, Social, and Professional—built on one shared community infrastructure." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/logos/meldkin-full-dark.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/assets/logos/meldkin-mini.png" />
+    <link rel="apple-touch-icon" href="/assets/logos/meldkin-mini.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        var t = localStorage.getItem('meldkin-theme');
+        var darkThemes = { dark: 1, plum: 1, matcha: 1, espresso: 1, spraybomb: 1, neonalley: 1 };
+        var extraThemes = {
+          warm: 1, yuzu: 1, guava: 1, plum: 1, matcha: 1, espresso: 1,
+          wildstyle: 1, cyanriot: 1, spraybomb: 1, neonalley: 1, custom: 1
+        };
+        if (t === 'custom') {
+          var raw = localStorage.getItem('meldkin-custom-theme');
+          var cp = raw ? JSON.parse(raw) : null;
+          if (!cp || cp.base !== 'light') {
+            document.documentElement.classList.add('dark');
+          }
+          document.documentElement.classList.add('custom');
+        } else {
+          if (darkThemes[t]) {
+            document.documentElement.classList.add('dark');
+          }
+          if (extraThemes[t]) {
+            document.documentElement.classList.add(t);
+          }
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
